@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calendar Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Main Calculator -->
+    <div class="calculator">
+      <h2>Main Calculator</h2>
+      <input id="calcDisplay" readonly>
+      <div class="calc-grid">
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button onclick="press('/')">÷</button>
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button onclick="press('*')">×</button>
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button onclick="press('-')">−</button>
+        <button onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="press('+')">+</button>
+      </div>
+      <div class="calc-actions">
+        <button onclick="clearCalc()">C</button>
+        <button onclick="assignToDate()">Assign</button>
+        <button onclick="repeatAssign()">Repeat</button>
+      </div>
+      <div class="total-display">
+        Total: <span id="globalTotal">0</span>
+      </div>
+    </div>
+
+    <!-- Calendar -->
+    <div class="calendar">
+      <div class="calendar-header">
+        <button onclick="prevMonth()">◀</button>
+        <h2 id="monthYear"></h2>
+        <button onclick="nextMonth()">▶</button>
+      </div>
+      <div class="calendar-grid" id="calendar"></div>
+      <div class="clear-actions">
+        <button onclick="clearRange()">Clear Range</button>
+        <button onclick="clearMonth()">Clear Month</button>
+        <button onclick="clearAll()">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">×</span>
+      <h2 id="modalDate"></h2>
+      <input id="dayCalcDisplay" readonly>
+      <div class="calc-grid">
+        <button onclick="pressModal('7')">7</button>
+        <button onclick="pressModal('8')">8</button>
+        <button onclick="pressModal('9')">9</button>
+        <button onclick="pressModal('/')">÷</button>
+        <button onclick="pressModal('4')">4</button>
+        <button onclick="pressModal('5')">5</button>
+        <button onclick="pressModal('6')">6</button>
+        <button onclick="pressModal('*')">×</button>
+        <button onclick="pressModal('1')">1</button>
+        <button onclick="pressModal('2')">2</button>
+        <button onclick="pressModal('3')">3</button>
+        <button onclick="pressModal('-')">−</button>
+        <button onclick="pressModal('0')">0</button>
+        <button onclick="pressModal('.')">.</button>
+        <button onclick="calculateModal()">=</button>
+        <button onclick="pressModal('+')">+</button>
+      </div>
+      <div class="calc-actions">
+        <button onclick="clearModalCalc()">C</button>
+        <button onclick="assignModalToDay()">Assign</button>
+        <button onclick="repeatAssignModal()">Repeat</button>
+      </div>
+      <h3>Entries</h3>
+      <div id="dayValues"></div>
+      <div>Total: <span id="dayTotal">0</span></div>
+      <div class="clear-day">
+        <button onclick="clearDay()">Clear This Day</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
